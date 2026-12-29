@@ -1,0 +1,16 @@
+/references/
+/.agents/
+/.claude/settings.local.json
+/.claude/skills/apple-design/
+/web-app/node_modules/
+/web-app/dist/
+/web-app/coverage/
+/web-app/.vite/
+/web-app/.wrangler/
+/.wrangler/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
