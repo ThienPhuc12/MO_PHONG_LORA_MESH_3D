@@ -1,5 +1,7 @@
 # LORA MESH SIMULATION TP
 
+Kho [ThienPhuc12/MO_PHONG_LORA_MESH_3D](https://github.com/ThienPhuc12/MO_PHONG_LORA_MESH_3D) dùng nhánh `main`. [Cloudflare Pages](https://lora-mesh-simulation-tp.pages.dev/) dùng Direct Upload từ `web-app/dist`. Xem [quy trình xuất bản](README.md#cloudflare-pages). Duy trì `references/` chỉ ở máy phát triển.
+
 Đã kiểm toán giao thức, triển khai engine RF và [DES cho năm giao thức](docs/DES.md). [Sandbox 3D](docs/SCENE.md) đã kết nối Worker, hỗ trợ ba địa hình tổng hợp và nhập ảnh độ cao. Lưới địa hình, mái nhà và biểu đồ Fresnel dùng cùng hệ tọa độ mét với Worker. [HUD](docs/HUD_DESIGN.md) hỗ trợ cấu hình theo node, ba kịch bản, kiểm tra gói theo từng chặng và so sánh A/B. Hai Worker nhận cùng lệnh và mốc thời gian. [A/B Arena](docs/AB_ARENA.md) chia đôi đồng bộ camera hoặc chồng hai tuyến, dùng RF chung, lấy mẫu 250 ms và xuất JSON/CSV. Hai log đầy đủ nằm trong báo cáo, Inspector và ngăn Gói tin theo A. [SCENE.md](docs/SCENE.md) ghi quy ước đo và giới hạn. Chạy `npm test` và `npm run build` trong `web-app/`.
 
 - [Đặc tả giao thức](docs/PROTOCOL_SPECS.md) ghi nguồn và các điểm chưa xác minh. [Mô hình RF](docs/RF_PHYSICS_MODEL.md) ghi công thức, API và ca đối chiếu Semtech. Chạy `npm run test:rf` trong `web-app/` để kiểm tra phần RF.

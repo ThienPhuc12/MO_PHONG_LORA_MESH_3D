@@ -4,6 +4,8 @@ Ngày 29/12/2026. Đã xác minh bản tĩnh trên Windows với Node.js 24.16.0
 
 ## Bản phát hành sau khi kiểm tra tuyến
 
+[Cloudflare Pages](https://lora-mesh-simulation-tp.pages.dev/) · [Nhánh main](https://github.com/ThienPhuc12/MO_PHONG_LORA_MESH_3D/tree/main). Kho Git có 0 tệp thuộc `references/`. Sau khi chạy `npm ci`, bộ `test:sim` đạt 87/87 ca, độ phủ dòng 96,38% và nhánh 90,97%. Bộ `test:rf` đạt 43/43 ca, độ phủ dòng 100% và nhánh 98,55%.
+
 Đợt kiểm tra cập nhật xem [phục hồi đường truyền](ROUTING_RECOVERY.md). 157/157 ca qua trong 9 tệp, gồm 17 ca mới. Build TypeScript và Vite hoàn tất, 18 tệp tổng cộng 1.978.272 byte, tệp lớn nhất 406.562 byte. Sai số cao độ lớn nhất trên 5.178 điểm là 0 m. Đã kiểm tra tiêu đề và thanh công cụ ở 1366 × 768, 1440 × 900 và 1920 × 1080. Bản phát hành dùng Wrangler Direct Upload. Hướng dẫn kết nối Git bên dưới dành cho dự án Pages mới.
 
 ## Số liệu của đợt kiểm toán trước khi sửa định tuyến

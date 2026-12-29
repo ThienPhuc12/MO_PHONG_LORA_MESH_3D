@@ -1,10 +1,10 @@
 # LORA MESH SIMULATION TP
 
+**[Mở mô phỏng 3D trên Cloudflare Pages](https://lora-mesh-simulation-tp.pages.dev/)** · [Thử mất điện và đổi tuyến](docs/ROUTING_RECOVERY.md)
+
 LORA MESH SIMULATION TP kết nối [lõi mô phỏng sự kiện rời rạc](docs/DES.md) của năm giao thức với [sandbox 3D](docs/SCENE.md). Đặt và kéo node, thay đổi thời tiết, gửi gói hoặc đo vùng Fresnel giữa hai vị trí. Chọn một trong ba bản đồ tổng hợp hoặc nhập ảnh độ cao trên máy.
 
 Ứng dụng dùng Vite, React, TypeScript, Tailwind CSS, Zustand, React Three Fiber, Drei và Postprocessing. Biểu đồ mặt cắt dùng SVG. Chế độ A/B đồng bộ hai Web Worker và chỉ tải Recharts khi mở bảng đối chuẩn.
-
-Thử [kịch bản mất nguồn](docs/ROUTING_RECOVERY.md) để xem sự khác nhau giữa học đường, retry, flooding và hội tụ bảng định tuyến.
 
 ## Chạy trên máy
 
@@ -45,7 +45,19 @@ Trong `web-app`, chạy từng lệnh sau.
 
 ## Cloudflare Pages
 
-Bản phát hành sử dụng [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) từ `web-app/dist` với Wrangler. Push lên `main` không tự xuất bản. Bảng bên dưới dành cho trường hợp tạo một dự án mới dùng Git integration.
+Bản phát hành sử dụng [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) từ `web-app/dist` với Wrangler. Push lên `main` không tự xuất bản. Để cập nhật dự án Pages hiện có, chạy trong `web-app/` từ nhánh `main` đã đẩy lên GitHub, bằng tài khoản Cloudflare có quyền triển khai.
+
+```powershell
+npm ci
+if ($LASTEXITCODE -ne 0) { throw "Cài phụ thuộc thất bại" }
+npm test
+if ($LASTEXITCODE -ne 0) { throw "Kiểm thử thất bại" }
+npm run build
+if ($LASTEXITCODE -ne 0) { throw "Build thất bại" }
+npx wrangler@4.177.0 pages deploy dist --project-name lora-mesh-simulation-tp --branch main --commit-hash (git rev-parse HEAD)
+```
+
+Bảng bên dưới dành cho trường hợp tạo một dự án mới dùng Git integration.
 
 Dùng `lora-mesh-arena/` làm gốc kho Git. [Báo cáo kiểm toán và các bước triển khai](docs/PRODUCTION_QA.md) ghi lệnh tái kiểm tra, kết quả đo và giới hạn. Chỉ đưa `web-app/dist/` lên Pages.
 
